@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BGMI Tournament - Professional Gaming Event</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Orbitron:wght@600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #ff3e00;
+            --secondary: #0088cc;
+            --dark: #0a0e17;
+            --light: #f4f7fe;
+            --accent: #00ff9d;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(135deg, var(--dark) 0%, #1a253a 100%);
+            color: var(--light);
+            line-height: 1.6;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            background: rgba(10, 14, 23, 0.8);
+            backdrop-filter: blur(10px);
+            padding: 15px 0;
+            position: fixed;
+            width: 100%;
+            z-index: 1000;
+            border-bottom: 2px solid var(--primary);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo img {
+            height: 40px;
+        }
+        
+        .logo-text {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 800;
+            font-size: 24px;
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+        
+        nav a {
+            color: var(--light);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+            position: relative;
+        }
+        
+        nav a:hover {
+            color: var(--accent);
+        }
+        
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: width 0.3s;
+        }
+        
+        nav a:hover::after {
+            width: 100%;
+        }
+        
+        /* Mobile Nav */
+        .mobile-nav-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--light);
+            font-size: 24px;
+            cursor: pointer;
+        }
+        
+        /* Hero Section */
+        .hero {
+            padding: 150px 0 100px;
+            text-align: center;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%23ff3e00" fill-opacity="0.2" d="M0,128L48,117.3C96,107,192,85,288,112C384,139,480,213,576,218.7C672,224,768,160,864,138.7C960,117,1056,139,1152,149.3C1248,160,1344,160,1392,160L1440,160L1440,0L1392,0C1344,0,1248,0,1152,0C1056,0,960,0,864,0C768,0,672,0,576,0C480,0,384,0,288,0C192,0,96,0,48,0L0,0Z"></path></svg>') no-repeat bottom;
+            background-size: cover;
+        }
+        
+        .hero h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            text-shadow: 0 0 10px rgba(255, 62, 0, 0.5);
+            animation: glow 2s infinite alternate;
+        }
+        
+        @keyframes glow {
+            from {
+                text-shadow: 0 0 10px rgba(255, 62, 0, 0.5);
+            }
+            to {
+                text-shadow: 0 0 20px rgba(255, 62, 0, 0.8), 0 0 30px rgba(255, 62, 0, 0.6);
+            }
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            color: #ccc;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            color: white;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        /* Registration Form */
+        .registration {
+            padding: 100px 0;
+            background: rgba(10, 14, 23, 0.7);
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.5rem;
+            color: var(--accent);
+        }
+        
+        .form-container {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            max-width: 800px;
+            margin: 0 auto;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 12px 15px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 5px;
+            color: white;
+            font-family: inherit;
+        }
+        
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 10px rgba(0, 255, 157, 0.3);
+        }
+        
+        .team-members {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        
+        .member-title {
+            grid-column: span 2;
+            margin: 20px 0 10px;
+            padding-bottom: 5px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            color: var(--accent);
+        }
+        
+        /* Admin Login */
+        .admin-login {
+            text-align: center;
+            margin-top: 30px;
+        }
+        
+        .admin-btn {
+            background: linear-gradient(45deg, var(--secondary), var(--accent));
+        }
+        
+        /* Admin Panel */
+        .admin-panel {
+            display: none;
+            padding: 100px 0;
+        }
+        
+        .teams-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 30px 0;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        .teams-table th, .teams-table td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .teams-table th {
+            background: rgba(0, 136, 204, 0.3);
+            font-weight: 600;
+        }
+        
+        .teams-table tr:hover {
+            background: rgba(255, 255, 255, 0.03);
+        }
+        
+        .action-btn {
+            padding: 8px 15px;
+            border-radius: 5px;
+            border: none;
+            cursor: pointer;
+            font-family: inherit;
+            font-weight: 600;
+        }
+        
+        .delete-btn {
+            background: var(--primary);
+            color: white;
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--dark);
+            padding: 40px 0;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 20px;
+        }
+        
+        .social-icons a {
+            color: var(--light);
+            font-size: 1.5rem;
+            transition: color 0.3s;
+        }
+        
+        .social-icons a:hover {
+            color: var(--accent);
+        }
+        
+        /* Animations */
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        .floating {
+            animation: float 5s ease-in-out infinite;
+        }
+        
+        /* Responsive Design for Android */
+        @media (max-width: 768px) {
+            .team-members {
+                grid-template-columns: 1fr;
+            }
+            
+            .member-title {
+                grid-column: span 1;
+            }
+            
+            nav ul {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background: var(--dark);
+                padding: 20px;
+                gap: 15px;
+            }
+            
+            nav ul.show {
+                display: flex;
+            }
+            
+            .mobile-nav-btn {
+                display: block;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .teams-table {
+                display: block;
+                overflow-x: auto;
+            }
+            
+            .form-container {
+                padding: 20px;
+            }
+        }
+
+        /* Success Message */
+        .success-message {
+            display: none;
+            background: rgba(0, 255, 157, 0.2);
+            border: 1px solid var(--accent);
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <div class="logo-text">BGMI TOURNAMENT</div>
+            </div>
+            <nav>
+                <button class="mobile-nav-btn" id="mobile-nav-btn">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <ul id="nav-menu">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#register">Register</a></li>
+                    <li><a href="#rules">Rules</a></li>
+                    <li><a href="#prizes">Prizes</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h1>BATTLEGROUNDS MOBILE INDIA TOURNAMENT</h1>
+            <p>Join the ultimate BGMI showdown! Compete against the best players and win amazing prizes. Register your squad now!</p>
+            <a href="#register" class="btn">Register Your Team</a>
+        </div>
+    </section>
+
+    <!-- Registration Section -->
+    <section class="registration" id="register">
+        <div class="container">
+            <h2 class="section-title">Team Registration</h2>
+            <div class="form-container">
+                <div class="success-message" id="success-message">
+                    <i class="fas fa-check-circle"></i> Your team has been registered successfully!
+                </div>
+                <form id="registration-form">
+                    <div class="form-group">
+                        <label for="team-name">Team Name</label>
+                        <input type="text" id="team-name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="contact-phone">Contact Phone</label>
+                        <input type="tel" id="contact-phone" required>
+                    </div>
+                    
+                    <h3 class="member-title">Team Leader</h3>
+                    <div class="form-group">
+                        <label for="leader-name">Name</label>
+                        <input type="text" id="leader-name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="leader-id">Player ID</label>
+                        <input type="text" id="leader-id" required>
+                    </div>
+                    
+                    <h3 class="member-title">Team Members</h3>
+                    <div class="team-members">
+                        <div class="form-group">
+                            <label for="member1-name">Member 1 Name</label>
+                            <input type="text" id="member1-name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="member1-id">Member 1 Player ID</label>
+                            <input type="text" id="member1-id" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="member2-name">Member 2 Name</label>
+                            <input type="text" id="member2-name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="member2-id">Member 2 Player ID</label>
+                            <input type="text" id="member2-id" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="member3-name">Member 3 Name</label>
+                            <input type="text" id="member3-name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="member3-id">Member 3 Player ID</label>
+                            <input type="text" id="member3-id" required>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="btn">Register Team</button>
+                </form>
+                
+                <div class="admin-login">
+                    <p>Are you an admin?</p>
+                    <button class="btn admin-btn" id="admin-login-btn">Admin Login</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Admin Panel (Initially Hidden) -->
+    <section class="admin-panel" id="admin-panel">
+        <div class="container">
+            <h2 class="section-title">Admin Dashboard</h2>
+            
+            <div class="form-container">
+                <h3>Registered Teams</h3>
+                <div class="admin-controls">
+                    <button class="btn delete-btn" id="clear-all-btn">Clear All Data</button>
+                    <button class="btn" id="logout-btn">Logout</button>
+                </div>
+                <table class="teams-table">
+                    <thead>
+                        <tr>
+                            <th>Team Name</th>
+                            <th>Contact Phone</th>
+                            <th>Team Leader</th>
+                            <th>Members</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="teams-table-body">
+                        <!-- Teams will be populated here by JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-content">
+            <div class="logo-text">BGMI TOURNAMENT</div>
+            <p>© 2023 BGMI Tournament. All rights reserved.</p>
+            <div class="social-icons">
+                <a href="#"><i class="fab fa-facebook"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Login Modal -->
+    <div id="login-modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 10000; justify-content: center; align-items: center;">
+        <div style="background: var(--dark); padding: 30px; border-radius: 10px; width: 90%; max-width: 400px;">
+            <h2 style="margin-bottom: 20px; text-align: center;">Admin Login</h2>
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input type="text" id="username" required>
+            </div>
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" required>
+            </div>
+            <button class="btn" style="width: 100%;" id="modal-login-btn">Login</button>
+            <button class="btn" style="width: 100%; margin-top: 10px; background: #555;" id="close-modal-btn">Close</button>
+        </div>
+    </div>
+
+    <script>
+        // DOM Elements
+        const registrationForm = document.getElementById('registration-form');
+        const adminLoginBtn = document.getElementById('admin-login-btn');
+        const adminPanel = document.getElementById('admin-panel');
+        const loginModal = document.getElementById('login-modal');
+        const modalLoginBtn = document.getElementById('modal-login-btn');
+        const closeModalBtn = document.getElementById('close-modal-btn');
+        const clearAllBtn = document.getElementById('clear-all-btn');
+        const logoutBtn = document.getElementById('logout-btn');
+        const teamsTableBody = document.getElementById('teams-table-body');
+        const successMessage = document.getElementById('success-message');
+        const mobileNavBtn = document.getElementById('mobile-nav-btn');
+        const navMenu = document.getElementById('nav-menu');
+        
+        // Show login modal
+        adminLoginBtn.addEventListener('click', () => {
+            loginModal.style.display = 'flex';
+        });
+        
+        // Close login modal
+        closeModalBtn.addEventListener('click', () => {
+            loginModal.style.display = 'none';
+        });
+        
+        // Mobile nav toggle
+        mobileNavBtn.addEventListener('click', () => {
+            navMenu.classList.toggle('show');
+        });
+        
+        // Admin login
+        modalLoginBtn.addEventListener('click', () => {
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            
+            if (username === 'sk123' && password === 'abhi123') {
+                loginModal.style.display = 'none';
+                adminPanel.style.display = 'block';
+                loadTeamsData();
+                window.location.href = '#admin-panel';
+            } else {
+                alert('Invalid username or password');
+            }
+        });
+        
+        // Logout function
+        logoutBtn.addEventListener('click', () => {
+            adminPanel.style.display = 'none';
+        });
+        
+        // Form submission
+        registrationForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const teamData = {
+                teamName: document.getElementById('team-name').value,
+                contactPhone: document.getElementById('contact-phone').value,
+                leader: {
+                    name: document.getElementById('leader-name').value,
+                    id: document.getElementById('leader-id').value
+                },
+                members: [
+                    {
+                        name: document.getElementById('member1-name').value,
+                        id: document.getElementById('member1-id').value
+                    },
+                    {
+                        name: document.getElementById('member2-name').value,
+                        id: document.getElementById('member2-id').value
+                    },
+                    {
+                        name: document.getElementById('member3-name').value,
+                        id: document.getElementById('member3-id').value
+                    }
+                ]
+            };
+            
+            saveTeamData(teamData);
+            registrationForm.reset();
+            
+            // Show success message
+            successMessage.style.display = 'block';
+            setTimeout(() => {
+                successMessage.style.display = 'none';
+            }, 5000);
+        });
+        
+        // Save team data to localStorage
+        function saveTeamData(teamData) {
+            let teams = JSON.parse(localStorage.getItem('bgmiTeams')) || [];
+            teams.push(teamData);
+            localStorage.setItem('bgmiTeams', JSON.stringify(teams));
+        }
+        
+        // Load teams data for admin
+        function loadTeamsData() {
+            const teams = JSON.parse(localStorage.getItem('bgmiTeams')) || [];
+            teamsTableBody.innerHTML = '';
+            
+            if (teams.length === 0) {
+                teamsTableBody.innerHTML = '<tr><td colspan="5" style="text-align: center;">No teams registered yet</td></tr>';
+                return;
+            }
+            
+            teams.forEach((team, index) => {
+                const row = document.createElement('tr');
+                
+                // Format members information
+                const membersList = team.members.map(member => 
+                    `${member.name} (ID: ${member.id})`).join(', ');
+                
+                row.innerHTML = `
+                    <td>${team.teamName}</td>
+                    <td>${team.contactPhone}</td>
+                    <td>${team.leader.name} (ID: ${team.leader.id})</td>
+                    <td>${membersList}</td>
+                    <td>
+                        <button class="action-btn delete-btn" data-index="${index}">Delete</button>
+                    </td>
+                `;
+                
+                teamsTableBody.appendChild(row);
+            });
+            
+            // Add event listeners to delete buttons
+            document.querySelectorAll('.delete-btn[data-index]').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const index = e.target.getAttribute('data-index');
+                    deleteTeam(index);
+                });
+            });
+        }
+        
+        // Delete a team
+        function deleteTeam(index) {
+            let teams = JSON.parse(localStorage.getItem('bgmiTeams')) || [];
+            teams.splice(index, 1);
+            localStorage.setItem('bgmiTeams', JSON.stringify(teams));
+            loadTeamsData();
+        }
+        
+        // Clear all data
+        clearAllBtn.addEventListener('click', () => {
+            if (confirm('Are you sure you want to delete all team data?')) {
+                localStorage.removeItem('bgmiTeams');
+                loadTeamsData();
+            }
+        });
+        
+        // Add some sample data for demonstration
+        function addSampleData() {
+            const sampleTeams = [
+                {
+                    teamName: "Alpha Warriors",
+                    contactPhone: "9876543210",
+                    leader: { name: "Raj Sharma", id: "5763284901" },
+                    members: [
+                        { name: "Vikram Singh", id: "5763284902" },
+                        { name: "Arun Kumar", id: "5763284903" },
+                        { name: "Suresh Patel", id: "5763284904" }
+                    ]
+                },
+                {
+                    teamName: "Delta Force",
+                    contactPhone: "8765493012",
+                    leader: { name: "Amit Verma", id: "5763284911" },
+                    members: [
+                        { name: "Rahul Mehta", id: "5763284912" },
+                        { name: "Sanjay Gupta", id: "5763284913" },
+                        { name: "Karan Malhotra", id: "5763284914" }
+                    ]
+                }
+            ];
+            
+            if (!localStorage.getItem('bgmiTeams')) {
+                localStorage.setItem('bgmiTeams', JSON.stringify(sampleTeams));
+            }
+        }
+        
+        // Initialize
+        addSampleData();
+    </script>
+</body>
+</html>
